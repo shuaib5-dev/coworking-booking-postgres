@@ -1,0 +1,70 @@
+Git cheat sheet
+
+Setup (once per computer)
+
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global --list
+
+Start a repo
+
+git init -b main
+git clone <url>
+git remote add origin <url>
+git remote -v
+
+Daily workflow
+
+git status
+git add <file>
+git add .
+git commit -m "message"
+git push
+git pull
+git log --oneline
+
+Check changes
+
+git diff
+git diff --staged
+git show <commit-id>
+
+Undo mistakes
+
+git restore <file>
+git restore --staged <file>
+git commit --amend -m "new message"
+git revert <commit-id>
+
+Branches
+
+git branch
+git switch -c <new-branch>
+git switch <branch>
+git merge <branch>
+git branch -d <branch>
+
+Ignore and remove files
+
+.gitignore
+git rm <file>
+git rm --cached <file>
+git mv <old> <new>
+
+Other useful ones
+
+git fetch
+git stash
+git stash pop
+git tag v1.0
+
+What each does
+
+Setup: config stores your name and email, which are attached to your commits.
+Start a repo: init creates a new repo in the current folder, clone copies an existing one from GitHub, remote add links your folder to a GitHub repo, and remote -v shows that link.
+Daily workflow: status shows what has changed. add <file> stages a file for the next commit and add . stages everything. commit saves a snapshot with a message. push uploads commits to GitHub, pull downloads and merges changes from GitHub, and log --oneline shows the commit history.
+Check changes: diff shows unstaged changes, diff --staged shows what will go into the next commit, and show displays one commit.
+Undo mistakes: restore <file> throws away uncommitted edits to a file (this can't be undone). restore --staged unstages a file. commit --amend rewrites the last commit message (don't do this after pushing). revert creates a new commit that undoes an old one, which is the safe way to undo pushed work.
+Branches: branch lists them, switch -c creates and switches to a new one, switch moves between them, merge combines a branch into your current one, and branch -d deletes a merged branch.
+Ignore and remove: .gitignore is a file listing patterns Git should never track, such as .env. rm deletes a file and stages the deletion. rm --cached stops tracking a file but keeps it on disk. mv renames or moves a file.
+Other: fetch downloads changes without merging. stash shelves uncommitted work temporarily and stash pop brings it back. tag marks a commit, for example a release.
